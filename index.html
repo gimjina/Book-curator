@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+
+<html lang="ko"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Curated Nook - 오늘의 책 찾기</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,wght@0,400..700;1,400..700&family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+tailwind.config = {
+darkMode: "class",
+theme: {
+extend: {
+"colors": {
+"surface-variant": "#e4e2dd",
+"surface-container-lowest": "#ffffff",
+"tertiary-container": "#506c81",
+"outline": "#747870",
+"secondary-fixed": "#ffdbce",
+"primary": "#45553f",
+"surface-container-low": "#f5f3ee",
+"surface-container-highest": "#e4e2dd",
+"surface-container-high": "#eae8e3",
+"on-primary-container": "#dceed1",
+"on-primary-fixed": "#111f0d",
+"on-background": "#1b1c19",
+"error-container": "#ffdad6",
+"on-surface": "#1b1c19",
+"on-secondary-fixed": "#370e00",
+"on-tertiary-container": "#d6ecff",
+"background": "#fbf9f4",
+"surface-bright": "#fbf9f4",
+"error": "#ba1a1a",
+"secondary": "#8e4c31",
+"primary-fixed-dim": "#baccb0",
+"inverse-on-surface": "#f2f1ec",
+"on-secondary-fixed-variant": "#71361c",
+"on-secondary": "#ffffff",
+"inverse-primary": "#baccb0",
+"outline-variant": "#c4c8be",
+"on-error": "#ffffff",
+"tertiary": "#385468",
+"on-tertiary-fixed-variant": "#2e4a5d",
+"surface-tint": "#53634c",
+"on-error-container": "#93000a",
+"surface-dim": "#dbdad5",
+"on-primary": "#ffffff",
+"tertiary-fixed-dim": "#adcae2",
+"tertiary-fixed": "#c9e6fe",
+"surface-container": "#f0eee9",
+"primary-fixed": "#d6e8cb",
+"secondary-container": "#ffa988",
+"on-secondary-container": "#793c22",
+"surface": "#fbf9f4",
+"on-tertiary-fixed": "#001e2f",
+"secondary-fixed-dim": "#ffb599",
+"on-primary-fixed-variant": "#3c4b36",
+"on-tertiary": "#ffffff",
+"inverse-surface": "#30312e",
+"primary-container": "#5d6d56",
+"on-surface-variant": "#444841"
+},
+"borderRadius": {
+"DEFAULT": "0.25rem",
+"lg": "0.5rem",
+"xl": "0.75rem",
+"full": "9999px"
+},
+"spacing": {
+"lg": "48px",
+"gutter": "20px",
+"md": "24px",
+"sm": "12px",
+"xs": "4px",
+"margin-mobile": "20px",
+"base": "8px",
+"xl": "80px",
+"margin-desktop": "64px"
+},
+"fontFamily": {
+"headline-lg": ["Literata"],
+"display-lg": ["Literata"],
+"headline-md": ["Literata"],
+"label-md": ["Be Vietnam Pro"],
+"body-lg": ["Be Vietnam Pro"],
+"caption": ["Be Vietnam Pro"],
+"body-md": ["Be Vietnam Pro"],
+"headline-lg-mobile": ["Literata"]
+},
+"fontSize": {
+"headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+"display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+"headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "500"}],
+"label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+"body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+"caption": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+"body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+"headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}]
+}
+},
+},
+}
+</script>
+<style>
+body {
+background-color: #fbf9f4;
+background-image: url("https://www.transparenttextures.com/patterns/felt.png");
+-webkit-font-smoothing: antialiased;
+-moz-osx-font-smoothing: grayscale;
+}
+
+.paper-shadow {
+box-shadow: 0 20px 25px -5px rgba(69, 85, 63, 0.06), 0 10px 10px -5px rgba(69, 85, 63, 0.04);
+}
+
+.spine-accent {
+position: relative;
+}
+.spine-accent::before {
+content: '';
+position: absolute;
+left: 0;
+top: 0;
+bottom: 0;
+width: 4px;
+background-color: #45553f;
+border-radius: 4px 0 0 4px;
+}
+
+.chip-active {
+background-color: #45553f !important;
+color: #ffffff !important;
+transform: translateY(-1px);
+box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+width: 4px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+background: #f0eee9;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+background: #45553f;
+border-radius: 10px;
+}
+</style>
+<style>
+body {
+min-height: max(884px, 100dvh);
+}
+</style>
+</head>
+<body class="min-h-screen text-on-surface flex flex-col items-center">
+<!-- Top AppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface flex justify-between items-center px-margin-mobile h-16">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary cursor-pointer active:scale-95 transition-transform">menu</span>
+</div>
+<h1 class="font-headline-md text-headline-md text-primary tracking-tight">Curated Nook</h1>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary cursor-pointer active:scale-95 transition-transform">account_circle</span>
+</div>
+</header>
+<!-- Main Content -->
+<main class="w-full max-w-[1200px] mt-16 mb-24 px-margin-mobile md:px-margin-desktop py-lg animate-in fade-in duration-700">
+<!-- Hero Section -->
+<div class="mb-xl text-center md:text-left">
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary mb-sm">오늘의 책 찾기</h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-xl">지금 당신의 계절, 날씨, 그리고 마음의 결에 꼭 맞는 문장을 배달해 드립니다.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter mb-xl">
+<!-- Section 1: Genre -->
+<section class="bg-surface-container-low p-md rounded-xl paper-shadow spine-accent flex flex-col gap-md">
+<div class="flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined">category</span>
+<h3 class="font-label-md text-label-md uppercase tracking-wider">Genre</h3>
+</div>
+<div class="flex flex-wrap gap-xs">
+<button class="px-4 py-2 rounded-full border border-outline-variant bg-surface-bright font-label-md text-label-md text-on-surface-variant hover:bg-surface-variant transition-all active:scale-95" onclick="toggleChip(this, 'genre')">Novel</button>
+<button class="px-4 py-2 rounded-full border border-outline-variant bg-surface-bright font-label-md text-label-md text-on-surface-variant hover:bg-surface-variant transition-all active:scale-95" onclick="toggleChip(this, 'genre')">Poetry</button>
+<button class="px-4 py-2 rounded-full border border-outline-variant bg-surface-bright font-label-md text-label-md text-on-surface-variant hover:bg-surface-variant transition-all active:scale-95" onclick="toggleChip(this, 'genre')">Essay</button>
+<button class="px-4 py-2 rounded-full border border-outline-variant bg-surface-bright font-label-md text-label-md text-on-surface-variant hover:bg-surface-variant transition-all active:scale-95" onclick="toggleChip(this, 'genre')">Self-dev</button>
+<button class="px-4 py-2 rounded-full border border-outline-variant bg-surface-bright font-label-md text-label-md text-on-surface-variant hover:bg-surface-variant transition-all active:scale-95" onclick="toggleChip(this, 'genre')">Humanities</button>
+<button class="px-4 py-2 rounded-full border border-outline-variant bg-surface-bright font-label-md text-label-md text-on-surface-variant hover:bg-surface-variant transition-all active:scale-95" onclick="toggleChip(this, 'genre')">Economy</button>
+<button class="px-4 py-2 rounded-full border border-outline-variant bg-surface-bright font-label-md text-label-md text-on-surface-variant hover:bg-surface-variant transition-all active:scale-95" onclick="toggleChip(this, 'genre')">Science</button>
+</div>
+</section>
+<!-- Section 2: Author -->
+<section class="bg-surface-container-low p-md rounded-xl paper-shadow spine-accent flex flex-col gap-md">
+<div class="flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined">person_edit</span>
+<h3 class="font-label-md text-label-md uppercase tracking-wider">Author</h3>
+</div>
+<div class="flex flex-wrap gap-xs">
+<button class="px-4 py-2 rounded-full border border-outline-variant bg-surface-bright font-label-md text-label-md text-on-surface-variant hover:bg-surface-variant transition-all active:scale-95" onclick="toggleChip(this, 'author')">Domestic</button>
+<button class="px-4 py-2 rounded-full border border-outline-variant bg-surface-bright font-label-md text-label-md text-on-surface-variant hover:bg-surface-variant transition-all active:scale-95" onclick="toggleChip(this, 'author')">Foreign</button>
+</div>
+</section>
+<!-- Section 3: Weather -->
+<section class="bg-surface-container-low p-md rounded-xl paper-shadow spine-accent flex flex-col gap-md">
+<div class="flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined">thermostat</span>
+<h3 class="font-label-md text-label-md uppercase tracking-wider">Weather</h3>
+</div>
+<div class="flex flex-wrap gap-xs">
+<button class="px-4 py-2 rounded-full border border-outline-variant bg-surface-bright font-label-md text-label-md text-on-surface-variant hover:bg-surface-variant transition-all active:scale-95" onclick="toggleChip(this, 'weather')">Sunny</button>
+<button class="px-4 py-2 rounded-full border border-outline-variant bg-surface-bright font-label-md text-label-md text-on-surface-variant hover:bg-surface-variant transition-all active:scale-95" onclick="toggleChip(this, 'weather')">Cloudy</button>
+<button class="px-4 py-2 rounded-full border border-outline-variant bg-surface-bright font-label-md text-label-md text-on-surface-variant hover:bg-surface-variant transition-all active:scale-95" onclick="toggleChip(this, 'weather')">Rainy</button>
+<button class="px-4 py-2 rounded-full border border-outline-variant bg-surface-bright font-label-md text-label-md text-on-surface-variant hover:bg-surface-variant transition-all active:scale-95" onclick="toggleChip(this, 'weather')">Snowy</button>
+<button class="px-4 py-2 rounded-full border border-outline-variant bg-surface-bright font-label-md text-label-md text-on-surface-variant hover:bg-surface-variant transition-all active:scale-95" onclick="toggleChip(this, 'weather')">Hot</button>
+<button class="px-4 py-2 rounded-full border border-outline-variant bg-surface-bright font-label-md text-label-md text-on-surface-variant hover:bg-surface-variant transition-all active:scale-95" onclick="toggleChip(this, 'weather')">Cold</button>
+</div>
+</section>
+<!-- Section 4: Mood -->
+<section class="bg-surface-container-low p-md rounded-xl paper-shadow spine-accent flex flex-col gap-md">
+<div class="flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined">mood</span>
+<h3 class="font-label-md text-label-md uppercase tracking-wider">Mood</h3>
+</div>
+<div class="flex flex-wrap gap-xs">
+<button class="px-4 py-2 rounded-full border border-outline-variant bg-surface-bright font-label-md text-label-md text-on-surface-variant hover:bg-surface-variant transition-all active:scale-95" onclick="toggleChip(this, 'mood')">Happy</button>
+<button class="px-4 py-2 rounded-full border border-outline-variant bg-surface-bright font-label-md text-label-md text-on-surface-variant hover:bg-surface-variant transition-all active:scale-95" onclick="toggleChip(this, 'mood')">Sad</button>
+<button class="px-4 py-2 rounded-full border border-outline-variant bg-surface-bright font-label-md text-label-md text-on-surface-variant hover:bg-surface-variant transition-all active:scale-95" onclick="toggleChip(this, 'mood')">Angry</button>
+<button class="px-4 py-2 rounded-full border border-outline-variant bg-surface-bright font-label-md text-label-md text-on-surface-variant hover:bg-surface-variant transition-all active:scale-95" onclick="toggleChip(this, 'mood')">Annoyed</button>
+<button class="px-4 py-2 rounded-full border border-outline-variant bg-surface-bright font-label-md text-label-md text-on-surface-variant hover:bg-surface-variant transition-all active:scale-95" onclick="toggleChip(this, 'mood')">Excited</button>
+<button class="px-4 py-2 rounded-full border border-outline-variant bg-surface-bright font-label-md text-label-md text-on-surface-variant hover:bg-surface-variant transition-all active:scale-95" onclick="toggleChip(this, 'mood')">Normal</button>
+</div>
+</section>
+</div>
+<!-- Call to Action -->
+<div class="flex justify-center mt-lg">
+<button class="group relative px-12 py-5 bg-primary text-on-primary rounded-full font-headline-md text-headline-md paper-shadow hover:scale-105 active:scale-95 transition-all duration-300 overflow-hidden">
+<span class="relative z-10 flex items-center gap-3">
+Find My Book
+<span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward_ios</span>
+</span>
+<div class="absolute inset-0 bg-secondary-container/10 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+</button>
+</div>
+<!-- Featured Quote / Visual Decor -->
+<div class="mt-xl pt-xl flex flex-col items-center justify-center text-center border-t border-outline-variant/30">
+<div class="w-12 h-[1px] bg-secondary mb-md"></div>
+<p class="font-headline-md italic text-primary-container max-w-2xl px-md">
+"책은 우리 안의 얼어붙은 바다를 깨는 도끼여야 한다."
+</p>
+<span class="mt-sm font-label-md text-label-md text-on-surface-variant opacity-60">프란츠 카프카</span>
+</div>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-4 pt-2 bg-surface-container-low shadow-[0_-4px_20px_-5px_rgba(69,85,63,0.06)] rounded-t-xl">
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 active:scale-90 transition-all duration-300" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">auto_stories</span>
+<span class="font-label-md text-label-md">Discover</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:bg-surface-variant active:scale-90 transition-all duration-300" href="#">
+<span class="material-symbols-outlined">local_library</span>
+<span class="font-label-md text-label-md">Library</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:bg-surface-variant active:scale-90 transition-all duration-300" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</nav>
+<script>
+function toggleChip(button, category) {
+// Find all buttons in the same container
+const container = button.parentElement;
+const buttons = container.querySelectorAll('button');
+
+// Remove active state from others (Single Selection)
+buttons.forEach(btn => {
+if (btn !== button) {
+btn.classList.remove('chip-active');
+btn.classList.add('bg-surface-bright', 'text-on-surface-variant');
+}
+});
+
+// Toggle active state for current button
+const isActive = button.classList.contains('chip-active');
+if (isActive) {
+button.classList.remove('chip-active');
+button.classList.add('bg-surface-bright', 'text-on-surface-variant');
+} else {
+button.classList.add('chip-active');
+button.classList.remove('bg-surface-bright', 'text-on-surface-variant');
+}
+
+// Haptic-like feedback if API available
+if (window.navigator && window.navigator.vibrate) {
+window.navigator.vibrate(5);
+}
+}
+</script>
+</body></html>
+<!DOCTYPE html>
+
+<html class="light" lang="ko"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Curated Nook - Vintage Recommendation</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400..700&family=Be+Vietnam+Pro:wght@400;500;600&family=Nanum+Pen+Script&display=swap" rel="stylesheet"/>
+<!-- Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+tailwind.config = {
+darkMode: "class",
+theme: {
+extend: {
+"colors": {
+"surface-variant": "#e4e2dd",
+"surface-container-lowest": "#ffffff",
+"tertiary-container": "#506c81",
+"outline": "#747870",
+"secondary-fixed": "#ffdbce",
+"primary": "#45553f",
+"surface-container-low": "#f5f3ee",
+"surface-container-highest": "#e4e2dd",
+"surface-container-high": "#eae8e3",
+"on-primary-container": "#dceed1",
+"on-primary-fixed": "#111f0d",
+"on-background": "#1b1c19",
+"error-container": "#ffdad6",
+"on-surface": "#1b1c19",
+"on-secondary-fixed": "#370e00",
+"on-tertiary-container": "#d6ecff",
+"background": "#fbf9f4",
+"surface-bright": "#fbf9f4",
+"error": "#ba1a1a",
+"secondary": "#8e4c31",
+"primary-fixed-dim": "#baccb0",
+"inverse-on-surface": "#f2f1ec",
+"on-secondary-fixed-variant": "#71361c",
+"on-secondary": "#ffffff",
+"inverse-primary": "#baccb0",
+"outline-variant": "#c4c8be",
+"on-error": "#ffffff",
+"tertiary": "#385468",
+"on-tertiary-fixed-variant": "#2e4a5d",
+"surface-tint": "#53634c",
+"on-error-container": "#93000a",
+"surface-dim": "#dbdad5",
+"on-primary": "#ffffff",
+"tertiary-fixed-dim": "#adcae2",
+"tertiary-fixed": "#c9e6fe",
+"surface-container": "#f0eee9",
+"primary-fixed": "#d6e8cb",
+"secondary-container": "#ffa988",
+"on-secondary-container": "#793c22",
+"surface": "#fbf9f4",
+"on-tertiary-fixed": "#001e2f",
+"secondary-fixed-dim": "#ffb599",
+"on-primary-fixed-variant": "#3c4b36",
+"on-tertiary": "#ffffff",
+"inverse-surface": "#30312e",
+"primary-container": "#5d6d56",
+"on-surface-variant": "#444841"
+},
+"borderRadius": {
+"DEFAULT": "0.25rem",
+"lg": "0.5rem",
+"xl": "0.75rem",
+"full": "9999px"
+},
+"spacing": {
+"lg": "48px",
+"gutter": "20px",
+"md": "24px",
+"sm": "12px",
+"xs": "4px",
+"margin-mobile": "20px",
+"base": "8px",
+"xl": "80px",
+"margin-desktop": "64px"
+},
+"fontFamily": {
+"headline-lg": ["Literata"],
+"display-lg": ["Literata"],
+"headline-md": ["Literata"],
+"label-md": ["Be Vietnam Pro"],
+"body-lg": ["Be Vietnam Pro"],
+"caption": ["Be Vietnam Pro"],
+"body-md": ["Be Vietnam Pro"],
+"headline-lg-mobile": ["Literata"],
+"handwriting": ["Nanum Pen Script", "cursive"]
+},
+"fontSize": {
+"headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+"display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+"headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "500"}],
+"label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+"body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+"caption": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+"body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+"headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}]
+}
+},
+},
+}
+</script>
+<style>
+body {
+background-color: #fbf9f4;
+color: #1b1c19;
+-webkit-font-smoothing: antialiased;
+}
+
+@keyframes memo-reveal {
+0% {
+opacity: 0;
+transform: translateY(20px);
+}
+100% {
+opacity: 1;
+transform: translateY(0);
+}
+}
+
+.animate-memo-reveal {
+animation: memo-reveal 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.paper-stack {
+background-color: #f4ecd8; /* Aged paper yellowish tone */
+position: relative;
+box-shadow:
+0 1px 1px rgba(0,0,0,0.1),
+0 10px 0 -5px #efe6d0,
+0 10px 2px -4px rgba(0,0,0,0.1),
+0 20px 0 -10px #e9dec4,
+0 20px 3px -9px rgba(0,0,0,0.1);
+background-image:
+radial-gradient(circle at 10% 10%, rgba(139, 69, 19, 0.05) 0%, transparent 100%),
+url("https://www.transparenttextures.com/patterns/parchment.png");
+border: 1px solid #dcd3bd;
+}
+
+.paper-stack::after {
+content: "";
+position: absolute;
+inset: 0;
+pointer-events: none;
+box-shadow: inset 0 0 40px rgba(101, 67, 33, 0.15); /* Burned edges look */
+border-radius: inherit;
+}
+
+.coffee-stain {
+position: absolute;
+bottom: 30px;
+right: 40px;
+width: 90px;
+height: 90px;
+background: radial-gradient(circle, rgba(101, 67, 33, 0.12) 0%, rgba(101, 67, 33, 0.05) 50%, transparent 75%);
+border: 1px solid rgba(101, 67, 33, 0.05);
+border-radius: 54% 46% 58% 42% / 45% 59% 41% 55%;
+pointer-events: none;
+filter: blur(2px);
+}
+
+.wood-texture {
+background-color: #1a1410; /* Darker aged wood */
+background-image:
+linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
+url("https://www.transparenttextures.com/patterns/dark-wood.png");
+background-size: cover;
+}
+
+.vintage-clip {
+position: absolute;
+top: -12px;
+left: 50%;
+transform: translateX(-50%);
+width: 54px;
+height: 32px;
+background: linear-gradient(135deg, #4a4a4a 0%, #2a2a2a 100%);
+border-radius: 4px;
+z-index: 20;
+box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+border: 1px solid #333;
+}
+
+.vintage-clip::before {
+content: "";
+position: absolute;
+top: 4px;
+left: 4px;
+right: 4px;
+bottom: 4px;
+border: 1px solid rgba(255,255,255,0.1);
+border-radius: 2px;
+}
+
+.handwriting-text {
+font-family: 'Nanum Pen Script', cursive;
+font-size: 2.3rem;
+line-height: 1.1;
+color: #2d342a;
+/* Ink bleed effect */
+text-shadow: 0.5px 0.5px 1px rgba(0,0,0,0.2);
+filter: contrast(1.1) brightness(0.9);
+}
+
+.sepia-overlay {
+position: fixed;
+inset: 0;
+background: rgba(112, 66, 20, 0.05);
+pointer-events: none;
+z-index: 100;
+}
+
+.btn-press:active {
+transform: scale(0.98);
+}
+
+body {
+min-height: max(884px, 100dvh);
+}
+</style>
+</head>
+<body class="min-h-screen flex flex-col font-body-md text-body-md overflow-x-hidden">
+<!-- Sepia Tone Overlay -->
+<div class="sepia-overlay"></div>
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface dark:bg-surface-dim flex justify-between items-center w-full px-margin-mobile h-16 border-b border-outline-variant/30">
+<div class="flex items-center gap-4">
+<button class="active:scale-95 transition-transform duration-200">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed-dim">menu</span>
+</button>
+<h1 class="font-headline-md text-headline-md text-primary dark:text-primary-fixed-dim tracking-tight">Curated Nook</h1>
+</div>
+<button class="active:scale-95 transition-transform duration-200">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed-dim">account_circle</span>
+</button>
+</header>
+<!-- Main Content: Canvas -->
+<main class="flex-grow pt-16 pb-24 flex items-center justify-center relative overflow-hidden wood-texture" style="background-color: #d2b48c; background-image: linear-gradient(rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.3)), url('https://www.transparenttextures.com/patterns/light-wood.png'); background-size: cover;">
+<!-- Subtle Dust/Texture Overlay -->
+<div class="absolute inset-0 opacity-10 pointer-events-none bg-[url('https://www.transparenttextures.com/patterns/dust.png')]"></div>
+<div class="container max-w-[1200px] px-margin-mobile flex justify-center items-center z-10">
+<!-- Recommendation Note Card -->
+<div class="relative w-full max-w-md mx-auto transform -rotate-1 transition-transform hover:rotate-0 duration-700 animate-memo-reveal opacity-0">
+<!-- The "Paper" -->
+<div class="paper-stack p-12 md:p-16 min-h-[480px] flex flex-col items-center justify-center text-center rounded-xl" style="background-color: #ffffff; background-image: linear-gradient(#e5e5e5 1px, transparent 1px); background-size: 100% 2.3rem; border: none; box-shadow: 2px 2px 10px rgba(0,0,0,0.15), inset 0 0 40px rgba(0, 0, 0, 0.05);"><div class="absolute inset-0 pointer-events-none overflow-hidden"><div class="absolute top-0 left-10 w-[1px] h-full bg-red-200/50"></div></div>
+<!-- Vintage Metal Clip -->
+<div class="vintage-clip">
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-4 h-4 bg-black/20 rounded-full blur-[1px]"></div>
+</div>
+<!-- Note Content -->
+<div class="relative z-10 space-y-12 w-full">
+<div class="space-y-2">
+<p class="handwriting-text">
+비오고 짜증나는 날<br/>
+스트레스를 날릴<br/>
+스릴러 소설
+</p>
+</div>
+<!-- CTA Button (Aged style) -->
+<button class="btn-press mt-10 px-10 py-3 bg-[#3d4439] text-[#e8e4d8] font-label-md text-label-md rounded-sm border border-black/20 shadow-md hover:bg-[#2d342a] transition-all flex items-center gap-2 mx-auto">
+읽으러 가기
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+<!-- Subtle Coffee Stain -->
+<!-- Decorative elements -->
+<div class="absolute bottom-8 left-10 flex items-center gap-2 opacity-40">
+<span class="material-symbols-outlined text-primary text-xl" style="font-variation-settings: 'FILL' 1;">history_edu</span>
+<span class="font-label-md text-caption uppercase tracking-[0.2em] text-primary font-bold">Vol. 24</span>
+</div>
+</div>
+<!-- Shadow Layer -->
+<div class="absolute -inset-4 bg-black/20 blur-2xl -z-10 rounded-xl"></div>
+</div>
+</div>
+<!-- Floating Decorative Element -->
+<div class="hidden lg:block absolute left-12 top-1/2 -translate-y-1/2 w-1.5 h-72 bg-primary/20 rounded-full"></div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-4 pt-2 bg-surface-container-low/95 backdrop-blur-sm dark:bg-surface-container-highest shadow-[0_-4px_20px_-5px_rgba(0,0,0,0.1)] rounded-t-2xl md:hidden">
+<a class="flex flex-col items-center justify-center bg-primary text-on-primary rounded-full px-6 py-1.5 active:scale-90 transition-all duration-300" href="#">
+<span class="material-symbols-outlined">auto_stories</span>
+<span class="font-label-md text-[10px] mt-0.5">Discover</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-4 py-1 hover:bg-surface-variant/20 rounded-full transition-all active:scale-90" href="#">
+<span class="material-symbols-outlined">local_library</span>
+<span class="font-label-md text-[10px] mt-0.5">Library</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-4 py-1 hover:bg-surface-variant/20 rounded-full transition-all active:scale-90" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-[10px] mt-0.5">Settings</span>
+</a>
+</nav>
+<!-- Desktop Navigation Indicators -->
+<div class="hidden md:flex fixed right-10 top-1/2 -translate-y-1/2 flex-col gap-8 z-50">
+<div class="w-2.5 h-2.5 rounded-full bg-primary ring-4 ring-primary/10"></div>
+<div class="w-2.5 h-2.5 rounded-full bg-outline-variant/40 hover:bg-outline-variant transition-colors cursor-pointer"></div>
+<div class="w-2.5 h-2.5 rounded-full bg-outline-variant/40 hover:bg-outline-variant transition-colors cursor-pointer"></div>
+</div>
+<script>
+// Enhanced tilt effect for the paper
+document.addEventListener('mousemove', (e) => {
+if (window.innerWidth < 768) return;
+const memoCard = document.querySelector('.animate-memo-reveal');
+if (!memoCard) return;
+const xAxis = (window.innerWidth / 2 - e.pageX) / 60;
+const yAxis = (window.innerHeight / 2 - e.pageY) / 60;
+// Keep the animation completion state in mind
+memoCard.style.transform = rotateY(${xAxis}deg) rotateX(${yAxis}deg) rotate(-1deg);
+});
+
+// Button click interaction
+const btn = document.querySelector('button.btn-press');
+if (btn) {
+btn.addEventListener('click', () => {
+console.log('Opening the vault of thrillers...');
+});
+}
+</script>
+</body></html>
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Curated Nook - The Random Box</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+tailwind.config = {
+darkMode: "class",
+theme: {
+extend: {
+"colors": {
+"surface-variant": "#e4e2dd",
+"surface-container-lowest": "#ffffff",
+"tertiary-container": "#506c81",
+"outline": "#747870",
+"secondary-fixed": "#ffdbce",
+"primary": "#45553f",
+"surface-container-low": "#f5f3ee",
+"surface-container-highest": "#e4e2dd",
+"surface-container-high": "#eae8e3",
+"on-primary-container": "#dceed1",
+"on-primary-fixed": "#111f0d",
+"on-background": "#1b1c19",
+"error-container": "#ffdad6",
+"on-surface": "#1b1c19",
+"on-secondary-fixed": "#370e00",
+"on-tertiary-container": "#d6ecff",
+"background": "#fbf9f4",
+"surface-bright": "#fbf9f4",
+"error": "#ba1a1a",
+"secondary": "#8e4c31",
+"primary-fixed-dim": "#baccb0",
+"inverse-on-surface": "#f2f1ec",
+"on-secondary-fixed-variant": "#71361c",
+"on-secondary": "#ffffff",
+"inverse-primary": "#baccb0",
+"outline-variant": "#c4c8be",
+"on-error": "#ffffff",
+"tertiary": "#385468",
+"on-tertiary-fixed-variant": "#2e4a5d",
+"surface-tint": "#53634c",
+"on-error-container": "#93000a",
+"surface-dim": "#dbdad5",
+"on-primary": "#ffffff",
+"tertiary-fixed-dim": "#adcae2",
+"tertiary-fixed": "#c9e6fe",
+"surface-container": "#f0eee9",
+"primary-fixed": "#d6e8cb",
+"secondary-container": "#ffa988",
+"on-secondary-container": "#793c22",
+"surface": "#fbf9f4",
+"on-tertiary-fixed": "#001e2f",
+"secondary-fixed-dim": "#ffb599",
+"on-primary-fixed-variant": "#3c4b36",
+"on-tertiary": "#ffffff",
+"inverse-surface": "#30312e",
+"primary-container": "#5d6d56",
+"on-surface-variant": "#444841"
+},
+"borderRadius": {
+"DEFAULT": "0.25rem",
+"lg": "0.5rem",
+"xl": "0.75rem",
+"full": "9999px"
+},
+"spacing": {
+"lg": "48px",
+"gutter": "20px",
+"md": "24px",
+"sm": "12px",
+"xs": "4px",
+"margin-mobile": "20px",
+"base": "8px",
+"xl": "80px",
+"margin-desktop": "64px"
+},
+"fontFamily": {
+"headline-lg": ["Literata"],
+"display-lg": ["Literata"],
+"headline-md": ["Literata"],
+"label-md": ["Be Vietnam Pro"],
+"body-lg": ["Be Vietnam Pro"],
+"caption": ["Be Vietnam Pro"],
+"body-md": ["Be Vietnam Pro"],
+"headline-lg-mobile": ["Literata"]
+},
+"fontSize": {
+"headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+"display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+"headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "500"}],
+"label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+"body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+"caption": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+"body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+"headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}]
+}
+},
+},
+}
+</script>
+<style>
+body {
+background-color: #fbf9f4;
+color: #1b1c19;
+overflow: hidden;
+}
+
+.material-symbols-outlined {
+font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+display: inline-block;
+vertical-align: middle;
+}
+
+@keyframes wiggle {
+0%, 100% { transform: rotate(0deg); }
+25% { transform: rotate(-2deg); }
+75% { transform: rotate(2deg); }
+}
+
+@keyframes float {
+0%, 100% { transform: translateY(0px); }
+50% { transform: translateY(-10px); }
+}
+
+@keyframes glow {
+0%, 100% { opacity: 0.6; transform: translate(-50%, -50%) scale(1); filter: blur(20px); }
+50% { opacity: 0.9; transform: translate(-50%, -50%) scale(1.1); filter: blur(30px); }
+}
+
+@keyframes particle-drift {
+0% { transform: translate(0, 0) scale(1); opacity: 0; }
+50% { opacity: 0.8; }
+100% { transform: translate(var(--tw-translate-x), var(--tw-translate-y)) scale(0); opacity: 0; }
+}
+
+@keyframes soft-pulse {
+0%, 100% { box-shadow: 0 0 0 0 rgba(142, 76, 49, 0.4); }
+50% { box-shadow: 0 0 0 15px rgba(142, 76, 49, 0); }
+}
+
+@keyframes burst-glow {
+0% { transform: translate(-50%, -50%) scale(0.5); opacity: 0; }
+50% { opacity: 1; filter: blur(40px); }
+100% { transform: translate(-50%, -50%) scale(3); opacity: 0; }
+}
+
+.animate-wiggle {
+animation: wiggle 0.4s ease-in-out infinite;
+}
+
+.animate-float {
+animation: float 3s ease-in-out infinite;
+}
+
+.animate-glow {
+animation: glow 3s ease-in-out infinite;
+}
+
+.animate-soft-pulse {
+animation: soft-pulse 2s infinite;
+}
+
+.animate-burst {
+animation: burst-glow 1s ease-out forwards;
+}
+
+.particle {
+position: absolute;
+background: white;
+border-radius: 50%;
+pointer-events: none;
+animation: particle-drift 4s infinite linear;
+}
+
+.box-container {
+perspective: 1000px;
+transition: all 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.opening-sequence .box-image {
+transform: scale(1.25);
+transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+</style>
+<style>
+body {
+min-height: max(884px, 100dvh);
+}
+</style>
+</head>
+<body class="font-body-md text-on-surface">
+<!-- Background Layer (Blurred Selection Screen) -->
+<div class="fixed inset-0 z-0 flex flex-col blur-sm grayscale-[0.2]">
+<header class="flex justify-between items-center w-full px-margin-mobile h-16 bg-surface">
+<h1 class="font-headline-md text-headline-md text-primary tracking-tight">Curated Nook</h1>
+<span class="material-symbols-outlined text-primary">account_circle</span>
+</header>
+<main class="flex-1 p-margin-mobile max-w-7xl mx-auto w-full">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<div class="h-64 bg-surface-container rounded-xl"></div>
+<div class="h-64 bg-surface-container rounded-xl"></div>
+<div class="h-64 bg-surface-container rounded-xl"></div>
+</div>
+</main>
+</div>
+<!-- Overlay Dimmer -->
+<div class="fixed inset-0 bg-on-background/40 z-10 backdrop-blur-[2px]"></div>
+<!-- Popup Content -->
+<div class="fixed inset-0 z-20 flex flex-col items-center justify-center p-6">
+<div class="relative w-full max-w-md flex flex-col items-center">
+<!-- The Whimsical 3D Box Illustration Wrapper -->
+<div class="box-container relative w-64 h-64 md:w-80 md:h-80 mb-lg" id="boxWrapper">
+<!-- Burst Glow (Hidden until triggered) -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-48 h-48 bg-secondary-container rounded-full opacity-0 z-0" id="burstGlow"></div>
+<!-- Glowing Light from within -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-48 h-48 bg-secondary-container/40 rounded-full animate-glow z-0"></div>
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-32 bg-secondary/30 rounded-full animate-glow delay-700 z-0"></div>
+<!-- Box Image with Initial Wiggle & Float -->
+<div class="relative w-full h-full z-10 box-image animate-float">
+<div class="animate-wiggle">
+<img alt="Whimsical gift box" class="w-full h-full object-contain" data-alt="A whimsical, stylized 3D gift box sitting on a soft surface. The box is crafted from premium sage green textured paper with a thick terracotta-colored silk ribbon tied in an elegant bow. The lid is slightly ajar, and a warm, golden, magical light is pouring out from the gap, illuminating the edges. The aesthetic is tactile and modern editorial, with soft ambient shadows and a high-end stationery feel. The background is a clean, neutral cream." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDTwgYBN9WTtQHr-a91H4nwyu54ZlU4LE06d5YU69t0sBzxB4jAI_mwGu5La4rXZL4jGL6u16gh40ho7b_P9U3nlwpanuzTlk5B4-P0NHSbIp1Ejvd4Co0mi-FPkQNatn4rblFm6RlRzDfEhXogvwVDNbDRb9kCDYNlbebKfuLrtl6hasPzojF8CW0_eziOz_lQZ6BRNu90fPPn1oBkWl_NkIJs1dXW2QJr8bFx8Qsoi69BIlbwKwGzR0BDxqdgtpeTSkInEj5QZfEL"/>
+</div>
+</div>
+<!-- Sparkle Particles -->
+<div class="absolute inset-0 pointer-events-none overflow-visible z-20" id="particleContainer">
+<!-- Initial static particles -->
+<div class="absolute top-1/4 left-1/4 w-2 h-2 bg-secondary rounded-full opacity-60 animate-pulse"></div>
+<div class="absolute top-1/3 right-1/4 w-3 h-3 bg-primary-fixed-dim rounded-full opacity-40 animate-pulse delay-300"></div>
+<div class="absolute bottom-1/4 left-1/2 w-1.5 h-1.5 bg-tertiary-fixed rounded-full opacity-50 animate-pulse delay-500"></div>
+</div>
+</div>
+<!-- Text & Action Content -->
+<div class="text-center space-y-md">
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-surface-bright drop-shadow-sm">
+A Curated Surprise Awaits
+</h2>
+<p class="font-body-md text-surface-container-lowest/90 max-w-xs mx-auto leading-relaxed">
+We've selected a literary gem just for you based on your quietest moods.
+</p>
+<div class="pt-sm">
+<button class="group relative inline-flex items-center justify-center px-lg py-md bg-secondary text-on-secondary rounded-full font-label-md text-label-md transition-all duration-300 hover:scale-105 active:scale-95 shadow-lg overflow-hidden animate-soft-pulse" id="openBoxBtn">
+<span class="relative z-10 flex items-center gap-2">
+Open Box
+<span class="material-symbols-outlined text-[18px]">auto_stories</span>
+</span>
+<!-- Subtle hover shine -->
+<div class="absolute inset-0 bg-white/10 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700 ease-in-out"></div>
+</button>
+<div class="mt-md">
+<button class="text-surface-container-lowest/70 font-label-md text-label-md hover:text-surface-bright transition-colors">
+Close & Go Back
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Micro-interaction Script -->
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+const btn = document.getElementById('openBoxBtn');
+const boxWrapper = document.getElementById('boxWrapper');
+const burstGlow = document.getElementById('burstGlow');
+const particleContainer = document.getElementById('particleContainer');
+
+// Add dynamic particles
+function createParticles() {
+for (let i = 0; i < 12; i++) {
+const p = document.createElement('div');
+p.className = 'particle';
+const size = Math.random() * 4 + 2;
+p.style.width = ${size}px; p.style.height = ``${size}px;
+p.style.left = ${Math.random() * 100}%; p.style.top = ``${Math.random() * 100}%;
+p.style.setProperty('--tw-translate-x', ${(Math.random() - 0.5) * 200}px); p.style.setProperty('--tw-translate-y', ``${(Math.random() - 0.5) * 200}px);
+p.style.animationDelay = ${Math.random() * 4}s;
+p.style.opacity = '0';
+p.style.backgroundColor = i % 2 === 0 ? '#ffa988' : '#dceed1';
+particleContainer.appendChild(p);
+}
+}
+createParticles();
+
+btn.addEventListener('click', () => {
+// Tactical vibration feedback
+if (window.navigator.vibrate) {
+window.navigator.vibrate(50);
+}
+
+// Remove wiggle during opening
+const wiggleElem = document.querySelector('.animate-wiggle');
+if (wiggleElem) wiggleElem.classList.remove('animate-wiggle');
+
+// Trigger opening sequence
+boxWrapper.classList.add('opening-sequence');
+burstGlow.classList.add('animate-burst');
+
+// Change button state
+btn.classList.remove('animate-soft-pulse');
+btn.innerHTML = '<span class="relative z-10 flex items-center gap-2">Opening... <span class="material-symbols-outlined text-[18px] animate-spin">progress_activity</span></span>';
+
+// In a real app, navigation happens here
+console.log('Opening your book surprise...');
+
+// Mock delay then reset or navigate
+setTimeout(() => {
+// Logic to show result would go here
+}, 1500);
+});
+});
+</script>
+</body></html>
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Curated Nook | Kyobo Book Centre</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,wght@0,400..700;1,400..700&family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@100..900&family=Literata:wght@100..900&display=swap" rel="stylesheet"/>
+<style>
+.material-symbols-outlined {
+font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+.paper-shadow {
+box-shadow: 0 20px 25px -5px rgba(69, 85, 63, 0.06), 0 8px 10px -6px rgba(69, 85, 63, 0.04);
+}
+.spine-accent {
+border-left: 4px solid #45553f;
+}
+.hide-scrollbar::-webkit-scrollbar {
+display: none;
+}
+.hide-scrollbar {
+-ms-overflow-style: none;
+scrollbar-width: none;
+}
+</style>
+<script id="tailwind-config">
+tailwind.config = {
+darkMode: "class",
+theme: {
+extend: {
+"colors": {
+"error-container": "#ffdad6",
+"on-secondary": "#ffffff",
+"surface-container": "#f0eee9",
+"surface-variant": "#e4e2dd",
+"primary": "#45553f",
+"secondary": "#8e4c31",
+"inverse-primary": "#baccb0",
+"secondary-container": "#ffa988",
+"on-surface": "#1b1c19",
+"on-primary-fixed": "#111f0d",
+"on-secondary-container": "#793c22",
+"inverse-on-surface": "#f2f1ec",
+"surface-container-highest": "#e4e2dd",
+"on-tertiary-fixed-variant": "#2e4a5d",
+"surface-container-low": "#f5f3ee",
+"on-tertiary-fixed": "#001e2f",
+"inverse-surface": "#30312e",
+"primary-container": "#5d6d56",
+"on-error-container": "#93000a",
+"outline": "#747870",
+"tertiary-fixed-dim": "#adcae2",
+"secondary-fixed-dim": "#ffb599",
+"outline-variant": "#c4c8be",
+"on-tertiary-container": "#d6ecff",
+"on-primary": "#ffffff",
+"background": "#fbf9f4",
+"secondary-fixed": "#ffdbce",
+"primary-fixed": "#d6e8cb",
+"on-secondary-fixed-variant": "#71361c",
+"error": "#ba1a1a",
+"on-tertiary": "#ffffff",
+"tertiary-container": "#506c81",
+"surface": "#fbf9f4",
+"surface-dim": "#dbdad5",
+"primary-fixed-dim": "#baccb0",
+"surface-tint": "#53634c",
+"on-primary-container": "#dceed1",
+"on-error": "#ffffff",
+"tertiary": "#385468",
+"on-primary-fixed-variant": "#3c4b36",
+"surface-container-high": "#eae8e3",
+"on-secondary-fixed": "#370e00",
+"tertiary-fixed": "#c9e6fe",
+"surface-container-lowest": "#ffffff",
+"on-background": "#1b1c19",
+"surface-bright": "#fbf9f4",
+"on-surface-variant": "#444841"
+},
+"borderRadius": {
+"DEFAULT": "0.25rem",
+"lg": "0.5rem",
+"xl": "0.75rem",
+"full": "9999px"
+},
+"spacing": {
+"xs": "4px",
+"margin-desktop": "64px",
+"base": "8px",
+"md": "24px",
+"margin-mobile": "20px",
+"lg": "48px",
+"sm": "12px",
+"xl": "80px",
+"gutter": "20px"
+},
+"fontFamily": {
+"headline-lg-mobile": ["Literata"],
+"headline-lg": ["Literata"],
+"caption": ["Be Vietnam Pro"],
+"label-md": ["Be Vietnam Pro"],
+"display-lg": ["Literata"],
+"body-md": ["Be Vietnam Pro"],
+"body-lg": ["Be Vietnam Pro"],
+"headline-md": ["Literata"]
+},
+"fontSize": {
+"headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+"headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+"caption": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+"label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+"display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+"body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+"body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+"headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "500"}]
+}
+},
+},
+}
+</script>
+<style>
+body {
+min-height: max(884px, 100dvh);
+}
+</style>
+</head>
+<body class="bg-background text-on-surface font-body-md selection:bg-secondary-fixed">
+<!-- Top Navigation Bar -->
+<header class="fixed top-0 w-full z-50 bg-surface dark:bg-surface-dim flex justify-between items-center px-margin-mobile h-16">
+<div class="flex items-center gap-4">
+<button class="active:scale-95 transition-transform duration-200 text-primary">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h1 class="font-headline-md text-headline-md text-primary tracking-tight">Curated Nook</h1>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-on-surface-variant">search</span>
+<span class="material-symbols-outlined text-on-surface-variant">shopping_cart</span>
+<span class="material-symbols-outlined text-on-surface-variant">account_circle</span>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="pt-20 pb-32 px-margin-mobile max-w-md mx-auto">
+<!-- Breadcrumb / Context Link -->
+<a class="inline-flex items-center gap-2 mb-6 text-primary font-label-md hover:underline decoration-secondary" href="#">
+<span class="material-symbols-outlined text-[18px]">arrow_back_ios</span>
+Back to Curated Nook
+</a>
+<!-- Book Presentation Card -->
+<div class="relative group mb-8">
+<div class="aspect-[2/3] w-full rounded-lg overflow-hidden paper-shadow border border-outline-variant/30">
+<img class="w-full h-full object-cover" data-alt="A moody, high-detail book cover design for a Japanese literary thriller. The artwork features a minimalist, atmospheric scene of a lone umbrella under a streetlamp in Tokyo at night, with rain streaks creating a sense of quiet tension. The color palette is dominated by deep Sage Green and charcoal grays, with a single sharp accent of Terracotta red on the umbrella. The photography style is cinematic and soft-focused, suggesting a slow-burning mystery." src="https://lh3.googleusercontent.com/aida-public/AB6AXuACaYdwoUxcX0vvUsKdybEGH8q2why-y9K2hD_G9ONruilCC4EjxPrKgR-s2cDGSJ04OsGZsDfQCbH4GNjxBzvwUqSVBGn95eBBWT_TArCeUEg2hQ6VNE6vLmbciSzX_jiiGTFQfisMlGwdENuzDOoCVYQZqCM33oxeMmn7DYWtZLvzi3_eG5AGpOgyRJZCHzqRNLGIElNAjs7Kjgzz4qs48LfHfcL4JkG8i44_5qNrqofH_8fN74_Kugf3YWV9NqzLQk7dE4yF7dFp"/>
+</div>
+<!-- Spine Metaphor Accent -->
+<div class="absolute top-0 left-0 bottom-0 w-1 bg-primary rounded-l-lg opacity-80"></div>
+</div>
+<!-- Book Identity Section -->
+<section class="space-y-4 mb-xl">
+<div class="flex flex-wrap gap-2 mb-2">
+<span class="px-3 py-1 bg-tertiary-fixed text-on-tertiary-fixed font-label-md rounded-full">Psychological Thriller</span>
+<span class="px-3 py-1 bg-secondary-fixed text-on-secondary-fixed font-label-md rounded-full">Kyobo Choice</span>
+</div>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface leading-tight">The Whispering Library of Kyoto</h2>
+<div class="flex flex-col gap-1">
+<p class="font-body-lg text-body-lg text-on-surface-variant italic">by Haruto Murakami</p>
+<p class="font-label-md text-label-md text-outline">Published by Kyobo Editorial (2024)</p>
+</div>
+<div class="flex items-baseline gap-2 py-2 border-y border-surface-variant">
+<span class="font-headline-md text-headline-md text-secondary">₩18,500</span>
+<span class="text-caption text-outline line-through">₩21,000</span>
+<span class="ml-auto text-error font-label-md">12% OFF</span>
+</div>
+</section>
+<!-- Description/Synopsis -->
+<section class="space-y-6">
+<div class="spine-accent pl-4">
+<h3 class="font-headline-md text-headline-md mb-2">Synopsis</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+In the heart of Gion, tucked away behind a weathered sliding door, lies a library that shouldn't exist. When investigative journalist Mia Sato stumbles upon a collection of diaries detailing crimes yet to be committed, she enters a dangerous game of literary cat-and-mouse.
+</p>
+</div>
+<div class="p-6 bg-surface-container rounded-xl">
+<h4 class="font-label-md text-label-md text-primary mb-3">READER'S NOTE</h4>
+<p class="font-body-md text-body-md italic text-on-surface">
+"A masterful blend of quiet atmospheric tension and sharp, modern commentary on surveillance. Murakami's prose feels like high-quality linen paper—textured, elegant, and durable."
+</p>
+</div>
+<!-- Details Table -->
+<div class="grid grid-cols-2 gap-4 pt-4 text-caption text-on-surface-variant border-t border-surface-variant">
+<div>
+<span class="block font-bold text-outline">ISBN</span>
+978-89-1234-567-8
+</div>
+<div>
+<span class="block font-bold text-outline">Pages</span>
+342 Pages
+</div>
+<div>
+<span class="block font-bold text-outline">Format</span>
+Hardcover
+</div>
+<div>
+<span class="block font-bold text-outline">Language</span>
+English / Korean
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Purchase Bar -->
+<div class="fixed bottom-0 left-0 w-full z-50 bg-surface-container-low dark:bg-surface-container-highest shadow-[0_-4px_20px_-5px_rgba(69,85,63,0.12)] px-4 pb-8 pt-4 flex gap-3">
+<button class="flex-1 h-14 border border-secondary text-secondary font-label-md rounded-lg active:scale-[0.98] transition-transform flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">shopping_bag</span>
+Add to Cart
+</button>
+<button class="flex-[1.5] h-14 bg-primary text-on-primary font-label-md rounded-lg shadow-lg active:scale-[0.98] transition-transform flex items-center justify-center gap-2">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">bolt</span>
+Buy Now
+</button>
+</div>
+<!-- Floating Back to Curation (Top Context) -->
+<div class="fixed bottom-28 right-6 z-40" id="fab-container">
+<button class="w-12 h-12 rounded-full bg-secondary text-on-secondary shadow-xl flex items-center justify-center active:scale-90 transition-all duration-300" onclick="scrollToTop()">
+<span class="material-symbols-outlined">keyboard_arrow_up</span>
+</button>
+</div>
+<!-- Background Decoration -->
+<div class="fixed inset-0 -z-10 opacity-20 pointer-events-none">
+
+</div>
+<script>
+function scrollToTop() {
+window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// Micro-interaction for the FAB disappearance on scroll down
+let lastScroll = 0;
+const fab = document.getElementById('fab-container');
+
+window.addEventListener('scroll', () => {
+const currentScroll = window.pageYOffset;
+if (currentScroll <= 0) {
+fab.style.opacity = '0';
+fab.style.transform = 'translateY(20px)';
+return;
+}
+
+if (currentScroll > lastScroll && currentScroll > 200) {
+// Scrolling down
+fab.style.opacity = '1';
+fab.style.transform = 'translateY(0)';
+} else if (currentScroll < lastScroll) {
+// Scrolling up
+}
+lastScroll = currentScroll;
+});
+
+// Initialize FAB state
+fab.style.opacity = '0';
+fab.style.transform = 'translateY(20px)';
+fab.style.transition = 'all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
+</script>
+</body></html>
